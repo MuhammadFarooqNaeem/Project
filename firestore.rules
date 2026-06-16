@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // --- Private Data for Authenticated Users (Sellers/Staff) ---
+    match /artifacts/{appId}/users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // --- Public Data Access ---
+    // Reviews can be read/written by anyone (no auth required)
+    match /artifacts/{appId}/public/data/reviews/{reviewId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Other public data (mobiles, etc.) - authenticated users only
+    match /artifacts/{appId}/public/data/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

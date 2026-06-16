@@ -1,0 +1,36 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "armobile-35c80",
+          "appId": "1:605522071006:android:3adf81c9974f53e985214f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "armobile-35c80",
+          "configurations": {
+            "android": "1:605522071006:android:3adf81c9974f53e985214f",
+            "ios": "1:605522071006:ios:1a9c6d729ab5851185214f",
+            "macos": "1:605522071006:ios:1a9c6d729ab5851185214f",
+            "web": "1:605522071006:web:fdf4a6d6ce5a408385214f",
+            "windows": "1:605522071006:web:a01e9c735b55461685214f"
+          }
+        }
+      }
+    }
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs18" 
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  }
+}

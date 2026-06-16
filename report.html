@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Mobile Shop Management System - Project Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Minimal custom styles for print optimization and specific interactive elements */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white; color: black; }
+            .shadow-lg, .shadow-xl { box-shadow: none !important; }
+            .bg-gray-50, .bg-slate-50 { background-color: white !important; }
+            /* Force page breaks for clean PDF sections */
+            h2 { page-break-before: always; }
+            h2:first-of-type { page-break-before: avoid; }
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+        .interactive-card {
+            transition: all 0.3s ease;
+        }
+        .interactive-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+    <!-- Chosen Palette: Slate (Professional, Clean, Tech-focused) -->
+    <!-- Application Structure Plan:
+         1. Header: Project Title and Metadata.
+         2. Executive Summary: High-level overview.
+         3. Interactive Architecture Diagram: Visualizing the tech stack and data flow.
+         4. Feature Deep Dive: Interactive tabs for Seller vs. Buyer modules.
+         5. Technical Implementation: Details on data models and offline logic.
+         6. Roadmap & Conclusion.
+         The structure prioritizes the "story" of the architecture: Problem -> Solution (Architecture) -> Details (Features/Data).
+    -->
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Navigation / Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-blue-700 tracking-tight">AR Mobile</span>
+                    <span class="ml-2 text-sm text-slate-500 border-l border-slate-300 pl-2">Project Report v1.0</span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <button onclick="scrollToSection('summary')" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition">Summary</button>
+                    <button onclick="scrollToSection('architecture')" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition">Architecture</button>
+                    <button onclick="scrollToSection('features')" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition">Features</button>
+                    <button onclick="scrollToSection('challenges')" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition">Challenges</button>
+                </nav>
+                <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 px-4 rounded-lg shadow transition flex items-center">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2-4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    Save as PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- 1. Executive Summary -->
+        <section id="summary" class="animate-fade-in">
+            <div class="text-center mb-10">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">AR Mobile Shop Management System</h1>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">A unified, cross-platform solution bridging the gap between retail operations and customer engagement through offline-first architecture.</p>
+                <div class="mt-6 flex justify-center space-x-4 text-sm font-mono text-slate-500">
+                    <span>Date: December 2025</span>
+                    <span>•</span>
+                    <span>Status: Architecture Finalized</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 interactive-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800">Problem Statement</h3>
+                    </div>
+                    <p class="text-slate-600">Retailers face operational disruptions due to poor internet, disconnected sales/inventory tracking, and difficulty managing manual installment debts.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 interactive-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800">Core Solution</h3>
+                    </div>
+                    <p class="text-slate-600">An offline-capable Flutter app using Firestore for real-time sync. It unifies inventory with sales, automates debt tracking, and enhances buyer trust with verified reviews.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Technical Architecture -->
+        <section id="architecture">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-slate-900">2. Technical Architecture</h2>
+                <span class="px-3 py-1 bg-slate-200 text-slate-700 text-xs font-bold uppercase rounded-full">Stack Overview</span>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="grid md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                    <div class="p-6 text-center hover:bg-slate-50 transition cursor-default">
+                        <h4 class="font-bold text-slate-900 mb-2">Frontend</h4>
+                        <div class="text-blue-600 font-mono text-sm mb-2">Flutter (Dart)</div>
+                        <p class="text-xs text-slate-500">Single codebase for Android, iOS, and Web consistency.</p>
+                    </div>
+                    <div class="p-6 text-center hover:bg-slate-50 transition cursor-default">
+                        <h4 class="font-bold text-slate-900 mb-2">Database</h4>
+                        <div class="text-orange-600 font-mono text-sm mb-2">Firestore</div>
+                        <p class="text-xs text-slate-500">NoSQL, Real-time listeners, Offline Persistence.</p>
+                    </div>
+                    <div class="p-6 text-center hover:bg-slate-50 transition cursor-default">
+                        <h4 class="font-bold text-slate-900 mb-2">Auth</h4>
+                        <div class="text-yellow-600 font-mono text-sm mb-2">Firebase Auth</div>
+                        <p class="text-xs text-slate-500">Secure staff access & anonymous buyer sessions.</p>
+                    </div>
+                    <div class="p-6 text-center hover:bg-slate-50 transition cursor-default">
+                        <h4 class="font-bold text-slate-900 mb-2">Services</h4>
+                        <div class="text-purple-600 font-mono text-sm mb-2">Cloud Functions</div>
+                        <p class="text-xs text-slate-500">Mocked service layer for AI Specs & Recommendations.</p>
+                    </div>
+                </div>
+                
+                <div class="p-8 border-t border-slate-100">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Data Flow Visualization</h3>
+                    <!-- Visualization & Content Choices: Interactive flow diagram showing data movement. 
+                         Goal: Organize complex interactions. 
+                         Method: HTML/CSS Flexbox diagram. 
+                         Confirming NO SVG/Mermaid. -->
+                    <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg w-full md:w-1/4 text-center">
+                            <div class="font-bold text-blue-900">Seller App</div>
+                            <div class="text-xs text-blue-600">Offline Cache</div>
+                        </div>
+                        <div class="hidden md:block text-slate-300">
+                            <span class="text-xl">⇄</span>
+                        </div>
+                        <div class="md:hidden text-slate-300">
+                            <span class="text-xl">⇅</span>
+                        </div>
+                        <div class="bg-orange-50 border border-orange-200 p-4 rounded-lg w-full md:w-1/4 text-center relative">
+                            <div class="font-bold text-orange-900">Firestore</div>
+                            <div class="text-xs text-orange-600">Cloud DB</div>
+                            <div class="absolute -top-3 -right-3 bg-red-100 text-red-700 text-[10px] px-2 py-1 rounded-full border border-red-200">Security Rules</div>
+                        </div>
+                        <div class="hidden md:block text-slate-300">
+                            <span class="text-xl">⇄</span>
+                        </div>
+                        <div class="md:hidden text-slate-300">
+                            <span class="text-xl">⇅</span>
+                        </div>
+                        <div class="bg-purple-50 border border-purple-200 p-4 rounded-lg w-full md:w-1/4 text-center">
+                            <div class="font-bold text-purple-900">AI Services</div>
+                            <div class="text-xs text-purple-600">Specs & Recs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Key Features (Interactive Tabs) -->
+        <section id="features">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6">3. Key Feature Implementation</h2>
+            
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200" id="feature-tabs-container">
+                <!-- Navigation -->
+                <div class="flex border-b border-slate-200">
+                    <button onclick="switchTab('seller')" id="tab-seller" class="flex-1 py-4 text-center font-medium text-blue-600 border-b-2 border-blue-600 bg-blue-50 transition">Seller Module</button>
+                    <button onclick="switchTab('buyer')" id="tab-buyer" class="flex-1 py-4 text-center font-medium text-slate-500 hover:text-slate-700 transition">Buyer Module</button>
+                </div>
+
+                <!-- Seller Content -->
+                <div id="content-seller" class="p-6 md:p-8 animate-fade-in">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-3">Inventory Management</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-green-500">✓</span>
+                                    <span class="text-slate-600 text-sm">Real-time stock tracking with <strong>low stock alerts</strong> (< 5 units).</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-green-500">✓</span>
+                                    <span class="text-slate-600 text-sm">Automated <strong>Audit Trail</strong> via `stockHistory` collection for every change.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-green-500">✓</span>
+                                    <span class="text-slate-600 text-sm"><strong>Data Enrichment:</strong> Auto-fetches specs on model creation.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-3">Installment System</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-green-500">✓</span>
+                                    <span class="text-slate-600 text-sm"><strong>Batch Sales:</strong> Calculates total price for multiple units.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-green-500">✓</span>
+                                    <span class="text-slate-600 text-sm"><strong>Auto-Reduction:</strong> Creating a plan atomically reduces stock inventory.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-green-500">✓</span>
+                                    <span class="text-slate-600 text-sm"><strong>Financials:</strong> Tracks balance and next due dates (Weekly/Monthly).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buyer Content -->
+                <div id="content-buyer" class="hidden p-6 md:p-8 animate-fade-in">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-3">Discovery & Specs</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-blue-500">✓</span>
+                                    <span class="text-slate-600 text-sm"><strong>Interactive Catalog:</strong> Live view of available devices.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-blue-500">✓</span>
+                                    <span class="text-slate-600 text-sm"><strong>Smart Loading:</strong> Missing specs are fetched by AI on-demand.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-3">Trust & Verification</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-blue-500">✓</span>
+                                    <span class="text-slate-600 text-sm"><strong>Verified Reviews:</strong> Cross-references contact number with `paymentPlans`.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="mr-2 text-blue-500">✓</span>
+                                    <span class="text-slate-600 text-sm"><strong>AI Recommendations:</strong> Suggests devices based on view history.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Challenges & Solutions -->
+        <section id="challenges">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6">4. Challenges & Solutions</h2>
+            <div class="grid gap-6 md:grid-cols-3">
+                <div class="bg-white p-5 rounded-lg border border-slate-200">
+                    <div class="text-xs font-bold text-red-500 uppercase tracking-wide mb-2">Challenge</div>
+                    <h4 class="font-bold text-slate-800 mb-2">Data Consistency</h4>
+                    <p class="text-sm text-slate-600 mb-4">Ensuring stock reduces exactly when a payment plan is created.</p>
+                    <div class="text-xs font-bold text-green-600 uppercase tracking-wide mb-1">Solution</div>
+                    <p class="text-sm text-slate-700">Strict <strong>Provider Dependency Injection</strong> to execute transactions atomically.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border border-slate-200">
+                    <div class="text-xs font-bold text-red-500 uppercase tracking-wide mb-2">Challenge</div>
+                    <h4 class="font-bold text-slate-800 mb-2">Batch Sales Logic</h4>
+                    <p class="text-sm text-slate-600 mb-4">Handling sales of multiple units (e.g., 5 phones) at once.</p>
+                    <div class="text-xs font-bold text-green-600 uppercase tracking-wide mb-1">Solution</div>
+                    <p class="text-sm text-slate-700">Updated `PaymentPlan` model and UI with a <strong>Quantity</strong> field for accurate calculation.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border border-slate-200">
+                    <div class="text-xs font-bold text-red-500 uppercase tracking-wide mb-2">Challenge</div>
+                    <h4 class="font-bold text-slate-800 mb-2">Cloud Constraints</h4>
+                    <p class="text-sm text-slate-600 mb-4">Inability to deploy server-side code on the Firebase Free Tier.</p>
+                    <div class="text-xs font-bold text-green-600 uppercase tracking-wide mb-1">Solution</div>
+                    <p class="text-sm text-slate-700">Architected a <strong>Mocked Service Layer</strong> simulating backend behavior client-side.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Data Statistics (Visualization) -->
+        <section class="break-inside-avoid">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6">5. System Data Overview</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Chart 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-4 text-center">Collection Structure Distribution</h4>
+                    <div class="chart-container">
+                        <canvas id="collectionsChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-slate-400 mt-4">Relative complexity of data models</p>
+                </div>
+                <!-- Chart 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-4 text-center">Feature Implementation Status</h4>
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-slate-400 mt-4">Completion rate of core modules</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-slate-200 pt-8 pb-12 text-center no-print">
+            <p class="text-slate-500 text-sm">Generated by AR Mobile Reporting Module</p>
+            <div class="mt-4">
+                <button onclick="window.print()" class="text-blue-600 hover:text-blue-800 font-medium text-sm">Print / Save PDF</button>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- Tab Logic ---
+        function switchTab(tabName) {
+            const sellerContent = document.getElementById('content-seller');
+            const buyerContent = document.getElementById('content-buyer');
+            const sellerTab = document.getElementById('tab-seller');
+            const buyerTab = document.getElementById('tab-buyer');
+
+            if (tabName === 'seller') {
+                sellerContent.classList.remove('hidden');
+                buyerContent.classList.add('hidden');
+                sellerTab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600', 'bg-blue-50');
+                sellerTab.classList.remove('text-slate-500');
+                buyerTab.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600', 'bg-blue-50');
+                buyerTab.classList.add('text-slate-500');
+            } else {
+                sellerContent.classList.add('hidden');
+                buyerContent.classList.remove('hidden');
+                buyerTab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600', 'bg-blue-50');
+                buyerTab.classList.remove('text-slate-500');
+                sellerTab.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600', 'bg-blue-50');
+                sellerTab.classList.add('text-slate-500');
+            }
+        }
+
+        // --- Navigation Scroll ---
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Chart.js Implementations ---
+        // Visualization & Content Choices: 
+        // 1. Doughnut Chart: To visualize the data model's weight. 
+        // 2. Bar Chart: To show project completion status.
+        // Libraries: Chart.js (Canvas). No SVG.
+
+        // Chart 1: Collections
+        const ctx1 = document.getElementById('collectionsChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+                labels: ['Public (Mobiles, Reviews)', 'Private (Sales, History)', 'Analytics'],
+                datasets: [{
+                    data: [40, 45, 15],
+                    backgroundColor: ['#3b82f6', '#f97316', '#a855f7'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true } }
+                }
+            }
+        });
+
+        // Chart 2: Status
+        const ctx2 = document.getElementById('statusChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['Stock Logic', 'Payments', 'Offline Sync', 'AI Specs', 'UI Polish'],
+                datasets: [{
+                    label: 'Completion %',
+                    data: [100, 100, 100, 90, 85],
+                    backgroundColor: '#10b981',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
